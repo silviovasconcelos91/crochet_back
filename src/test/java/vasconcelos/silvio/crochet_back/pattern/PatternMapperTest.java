@@ -26,7 +26,7 @@ class PatternMapperTest {
                             new RowRequest("2", "6aug (12)"))),
                     new StepRequest("Corps", List.of(
                             new RowRequest("1-5", "12ms (12)")))),
-            null);
+            null, "{\"version\":1}");
 
     @Test
     void toEntityCopiesFieldsAndAssignsPositionsFromListOrder() {
@@ -38,6 +38,7 @@ class PatternMapperTest {
         assertThat(pattern.getYarn()).isEqualTo("Coton");
         assertThat(pattern.getSourceUrl()).isEqualTo("https://src");
         assertThat(pattern.getImageUrl()).isEqualTo("https://img");
+        assertThat(pattern.getModel3d()).isEqualTo("{\"version\":1}");
 
         assertThat(pattern.getSteps()).extracting(Step::getPosition).containsExactly(0, 1);
         assertThat(pattern.getSteps()).extracting(Step::getTitle).containsExactly("Tête", "Corps");
@@ -68,7 +69,7 @@ class PatternMapperTest {
     void applyFieldsOverwritesTopLevelFieldsOnly() {
         Pattern pattern = mapper.toEntity(request);
         PatternRequest update = new PatternRequest(
-                "Chat v2", null, null, null, null, null, List.of(), null);
+                "Chat v2", null, null, null, null, null, List.of(), null, null);
 
         mapper.applyFields(update, pattern);
 
@@ -78,6 +79,7 @@ class PatternMapperTest {
         assertThat(pattern.getYarn()).isNull();
         assertThat(pattern.getSourceUrl()).isNull();
         assertThat(pattern.getImageUrl()).isNull();
+        assertThat(pattern.getModel3d()).isNull();
         assertThat(pattern.getSteps()).hasSize(2);
     }
 
@@ -86,7 +88,7 @@ class PatternMapperTest {
         Pattern pattern = mapper.toEntity(request);
         pattern.setVisibility(Visibility.PUBLIC);
 
-        mapper.applyFields(new PatternRequest("Chat", null, null, null, null, null, List.of(), null), pattern);
+        mapper.applyFields(new PatternRequest("Chat", null, null, null, null, null, List.of(), null, null), pattern);
 
         assertThat(pattern.getVisibility()).isEqualTo(Visibility.PRIVATE);
     }

@@ -20,5 +20,6 @@ public record PatternResponse(
         ProgressResponse progress,
         Visibility visibility,
         AuthorResponse author,
-        boolean mine) {
+        boolean mine,
+        String model3d) {
 }

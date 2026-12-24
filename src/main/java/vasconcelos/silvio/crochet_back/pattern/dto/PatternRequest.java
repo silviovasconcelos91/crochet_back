@@ -21,5 +21,6 @@ public record PatternRequest(
         @Size(max = 500) @NoNulCharacter String sourceUrl,
         @Size(max = 500) @NoNulCharacter String imageUrl,
         @NotEmpty List<@NotNull @Valid StepRequest> steps,
-        Visibility visibility) {
+        Visibility visibility,
+        @Size(max = 100_000) @NoNulCharacter String model3d) {
 }

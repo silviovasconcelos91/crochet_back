@@ -59,6 +59,10 @@ public class Pattern {
     @Column(nullable = false, length = 10)
     private Visibility visibility = Visibility.PRIVATE;
 
+    /** 3D settings of the front, stored as is; {@code null} when never set. */
+    @Column(name = "model3d")
+    private String model3d;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     @Setter(AccessLevel.NONE)
     private Instant createdAt;

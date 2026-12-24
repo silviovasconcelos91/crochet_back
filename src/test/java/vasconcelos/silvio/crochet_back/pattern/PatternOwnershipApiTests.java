@@ -49,6 +49,14 @@ class PatternOwnershipApiTests {
     MockMvc aliceMvc;
     MockMvc bobMvc;
 
+    @Test
+    void model3dOfAPublicPatternIsReadableByOthers() throws Exception {
+        String location = create(aliceMvc, PatternJson.withSteps(
+                "\"title\": \"Chat\", \"visibility\": \"PUBLIC\", \"model3d\": \"{}\",", PatternJson.VALID_STEPS));
+
+        bobMvc.perform(get(location)).andExpect(status().isOk()).andExpect(jsonPath("$.model3d").value("{}"));
+    }
+
     @BeforeEach
     void setUp() {
         TestDatabase.reset(jdbc);

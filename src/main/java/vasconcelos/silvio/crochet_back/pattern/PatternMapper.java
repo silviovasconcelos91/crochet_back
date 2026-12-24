@@ -45,6 +45,7 @@ public class PatternMapper {
         pattern.setYarn(request.yarn());
         pattern.setSourceUrl(request.sourceUrl());
         pattern.setImageUrl(request.imageUrl());
+        pattern.setModel3d(request.model3d());
         // omitted means private, on PUT too: forgetting the field never publishes a pattern
         pattern.setVisibility(request.visibility() == null ? Visibility.PRIVATE : request.visibility());
     }
@@ -86,7 +87,8 @@ public class PatternMapper {
                 toProgressResponse(progress),
                 pattern.getVisibility(),
                 new AuthorResponse(authorUsername),
-                pattern.getOwnerId() == accountId);
+                pattern.getOwnerId() == accountId,
+                pattern.getModel3d());
     }
 
     public PatternSummary toSummary(PatternSummaryRow row, long accountId) {

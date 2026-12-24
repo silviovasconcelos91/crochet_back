@@ -60,7 +60,7 @@ class ProgressConcurrencyTests {
         alice = TestAccounts.create(accounts, passwordEncoder, "alice").id();
         bob = TestAccounts.create(accounts, passwordEncoder, "bob").id();
         patternId = patterns.create(alice, new PatternRequest("Chat", null, null, null, null, null,
-                List.of(new StepRequest("A", List.of(new RowRequest("1", "6ms")))), Visibility.PUBLIC)).id();
+                List.of(new StepRequest("A", List.of(new RowRequest("1", "6ms")))), Visibility.PUBLIC, null)).id();
     }
 
     /** Runs {@code first} in a transaction left open until the returned latch is released. */

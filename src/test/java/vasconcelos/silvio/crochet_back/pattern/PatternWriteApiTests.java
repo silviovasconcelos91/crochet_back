@@ -99,6 +99,40 @@ class PatternWriteApiTests {
     }
 
     @Test
+    void model3dIsStoredAsIsAndLeftOutOfLists() throws Exception {
+        String location = create(mvc, model3d("\"{\\\"version\\\":1,\\\"nom\\\":\\\"été\\\"}\""));
+
+        mvc.perform(get(location)).andExpect(jsonPath("$.model3d").value("{\"version\":1,\"nom\":\"été\"}"));
+        mvc.perform(get("/api/patterns")).andExpect(jsonPath("$[0].model3d").doesNotExist());
+    }
+
+    @Test
+    void replaceWithoutModel3dClearsIt() throws Exception {
+        String location = create(mvc, model3d("\"{}\""));
+
+        mvc.perform(put(location).contentType(APPLICATION_JSON).content(PatternJson.titled("Chat")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.model3d").isEmpty());
+    }
+
+    @Test
+    void model3dIsLimitedTo100000Characters() throws Exception {
+        create(mvc, model3d("\"" + "a".repeat(100_000) + "\""));
+
+        mvc.perform(post("/api/patterns").contentType(APPLICATION_JSON)
+                        .content(model3d("\"" + "a".repeat(100_001) + "\"")))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value("model3d"));
+        mvc.perform(post("/api/patterns").contentType(APPLICATION_JSON).content(model3d("\"a\\u0000b\"")))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value("model3d"));
+    }
+
+    private static String model3d(String json) {
+        return PatternJson.withSteps("\"title\": \"Chat\", \"model3d\": " + json + ",", PatternJson.VALID_STEPS);
+    }
+
+    @Test
     void unknownVisibilityIsBadRequest() throws Exception {
         mvc.perform(post("/api/patterns").contentType(APPLICATION_JSON)
                         .content(PatternJson.withSteps("\"title\": \"Chat\", \"visibility\": \"SECRET\",",

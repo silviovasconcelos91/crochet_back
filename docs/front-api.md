@@ -100,6 +100,7 @@ interface Pattern {            // détail
   visibility: Visibility;
   author: Author;
   mine: boolean;              // mine = je suis l'auteur, afficher l'édition
+  model3d: string | null;     // réglages 3D du front (JSON en texte), absent des listes
 }
 
 interface PatternSummary {     // élément de liste
@@ -124,6 +125,7 @@ interface PatternInput {       // corps de POST et de PUT /api/patterns
   sourceUrl?: string | null;   // ≤ 500
   imageUrl?: string | null;    // ≤ 500
   visibility?: Visibility;     // omis = 'PRIVATE', y compris sur PUT
+  model3d?: string | null;     // ≤ 100 000 caractères, jamais interprété par le backend ; omis = null, y compris sur PUT
   steps: {                     // au moins 1 étape
     title: string;             // obligatoire, ≤ 200
     rows: {                    // au moins 1 rang
