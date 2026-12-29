@@ -1,7 +1,7 @@
 # Déploiement
 
-La pipeline (`.github/workflows/ci.yml`) déploie chaque push sur `master` sur le VPS, dans
-`/opt/crochet-back`. Ce dossier contient la pile de production : l'app (image native) derrière
+Une fois la variable `DEPLOY_ENABLED` à `true` (voir plus bas), la pipeline
+(`.github/workflows/ci.yml`) déploie chaque push sur `master` sur le VPS, dans `/opt/crochet-back`. Ce dossier contient la pile de production : l'app (image native) derrière
 Caddy, qui obtient et renouvelle le certificat HTTPS.
 
 ## Préparer le VPS (une fois)
@@ -43,6 +43,7 @@ Au niveau du **dépôt** (Settings → Secrets and variables → Actions), utili
 |---|---|---|
 | `DOCKERHUB_USERNAME` | variable | votre identifiant Docker Hub (non secret : il apparaît dans le nom de l'image) |
 | `DOCKERHUB_TOKEN` | secret | un access token Docker Hub (Read & Write) |
+| `DEPLOY_ENABLED` | variable | `true` pour activer le déploiement ; sinon le job `deploy` est ignoré et seule l'image est publiée |
 
 Dans l'**environnement `production`**, utilisés seulement par le job de déploiement (une règle
 d'approbation éventuelle sur cet environnement n'est donc demandée qu'une fois par release) :

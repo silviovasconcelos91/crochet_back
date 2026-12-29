@@ -99,6 +99,9 @@ jobs:
             ${{ steps.release.outputs.image }}:${{ steps.release.outputs.tag }}
 
   deploy:
+    # off until the VPS is ready: set the repository variable DEPLOY_ENABLED to 'true' to turn it on
+    # (repository level: environment variables are not readable in a job's if)
+    if: vars.DEPLOY_ENABLED == 'true'
     needs: native
     runs-on: ubuntu-24.04
     timeout-minutes: 15
